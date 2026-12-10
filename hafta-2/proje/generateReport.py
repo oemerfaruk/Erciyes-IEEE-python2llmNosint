@@ -52,7 +52,7 @@ def analyze_with_ollama(papers: list[dict]) -> str:
 
     payload = {
         "model" : MODEL_NAME,
-        "message" : [
+        "messages" : [
             {"role":"system","content": system_prompt},
             {"role":"user","content":f"işte seçilen 10 makale\n{articles_text}" }
         ],
@@ -81,7 +81,7 @@ def main():
 
     filename = f"osint_rapor_{datetime.now().strftime('%Y-%m-%d')}.md"
     with open(filename, "w", encoding="utf-8") as file:
-        file.write(f"# Günlük OSINT & Akademik Literatür Rapur\n\n{report}")
+        file.write(f"# Günlük OSINT & Akademik Literatür Rapor\n\n{report}")
 
     print(f"Tamamlandı! Rapor kaydedildi: {filename}")
 

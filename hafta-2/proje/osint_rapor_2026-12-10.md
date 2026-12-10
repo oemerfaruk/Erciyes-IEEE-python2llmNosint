@@ -1,57 +1,81 @@
-# Günlük OSINT & Akademik Literatür Raporu
+# Günlük OSINT & Akademik Literatür Rapor
 
-# Akademik İstihbarat Raporu: Siber Güvenlik ve Yapay Zeka Eğilimleri
+# OSINT & Siber Güvenlik Akademik Analiz Raporu
+**(10 Makale Temelinde)**
 
-**Analist Profili:** Akademik Analist (OSINT ve Siber Güvenlik Uzmanı)
-**Konu:** Seçilmiş 10 Makalenin Kapsamlı Değerlendirmesi
-**Tarih:** Ekim 2026
+**Analist Notu:** Sunulan 10 makale, günümüzün en kritik ve hızla gelişen iki disiplini olan Yapay Zeka (AI) ve dağıtık sistemler/kritik altyapı (Blockchain, IoT, Sağlık) arasındaki kesişim noktasını derinlemesine incelemektedir. Temel eğilim, güvenlik odaklı çözümlerin artık yalnızca kod düzeyindeki zafiyetleri değil, sistemlerin *mimari*, *veri akışı* ve *süreçsel* bütünlüğünü (pipelines) ele alması gerektiği yönündedir.
 
 ---
 
-## 🔍 1. Genel Özet: Günün Öne Çıkan Eğilimleri
+## 1. Genel Özet (Günün Öne Çıkan Eğilimleri)
 
-İncelenen makaleler bütünü, siber güvenlik ve yapay zeka (AI) alanında köklü bir paradigmatik kaymanın yaşandığını net bir şekilde göstermektedir. Odak noktası, artık sadece geleneksel ağ ve uç nokta güvenliğinden ziyade, **otonom, ajan tabanlı ve karmaşık pipeline sistemlerinin** içerisine kaymıştır.
+Bu araştırma grubundan çıkan temel eğilimler, modern tehditlerin doğasının **"Tek Noktadan Sistemsel Zafiyetlere Geçiş"** olduğu yönündedir. Güvenlik sorunları artık tek bir uygulamanın içine sıkışmış "bug"lar olmaktan çıkmış, **bütünsel mimari risklere (Architectural Risks)**, **veri işleme süreçlerine (Pipeline Risks)** ve **yanlış ölçüm metriklerine (Measurement Gaps)** dönüşmüştür.
 
-Bu eğilimleri özetleyen üç temel trend bulunmaktadır:
+**Öne Çıkan 3 Ana Eğilim:**
 
-1.  **Ajan Odaklı Tehdit Modelleme:** Yapay Zeka, sadece bir analiz aracı olmaktan çıkıp, kod üreten ajanlar ([2], [3]) ve kendi kendine karar veren bilimsel entelektüel sistemler ([10]) haline gelmektedir. Bu sistemler, güvenlik açıklarını yalnızca dışarıdan değil, **kendi geliştirme ve çalışma süreçleri içinden** üretebilmektedir (örneğin, geliştirme zamanındaki saldırılar, kodda kalıcı kusurlar bırakma - [2]).
-2.  **Pipeline ve Veri Bütünlüğü Krizi:** Güvenlik tehditleri, artık izole sistem sınırlarında değil, heterojen sistemler arasındaki arayüzlerde ortaya çıkmaktadır. LLM uygulamaları, güvenlik tarayıcıları ile tüketici arasındaki *charset* (karakter seti) tutarsızlıkları üzerinden veriyi gizleyerek kaçırma ("smuggling") saldırılarına maruz kalmaktadır ([9]). Bu, modern altyapıların, en basit kodlama katmanlarında bile zafiyetler taşıdığı anlamına gelir.
-3.  **Yeni Nesil Metrik ve Ölçeklenme Zorunluluğu:** Mevcut güvenlik değerlendirme yöntemleri (örneğin, statik benchmark'lar), sistemlerin gerçek dünyada karşılaşacağı adaptif ve karmaşık saldırı türlerini yakalayamamaktadır ([4]). Bu durum, özellikle kritik verilerin (PHI - Tıbbi Kayıtlar, [4]) ve azınlık gruplarının gizliliğinin ([6]) değerlendirilmesinde, ölçüm araçlarının dinamik ve istatistiksel olarak daha güçlü hale getirilmesini zorunlu kılmaktadır.
-4.  **Kritik Altyapıdaki Finansal ve Operasyonel Riskler:** Tehditler, yalnızca dijital dünyayla sınırlı kalmamıştır. DeFi (Merkeziyetsiz Finans) gibi yüksek frekanslı finansal sistemlerde, volatil piyasa mekanizmaları (MEV/Sandwich Attacks - [1]) saldırı için yeni, nicel ve sürekli bir zemin sağlamaktadır. Aynı zamanda, altyapı yönetimi (IoT - [8]) ve akademik sistemlerin yönetimi ([5]) gibi temel kurumsal fonksiyonlar da siber saldırıların yeni hedefleri haline gelmiştir.
+1. **Akıllı Ajanların Kırılganlıkları (The Fragility of Intelligent Agents):** LLM'ler, robot programlama ajanları ve araç kullanan yapay zeka sistemleri (Tool-Using Agents) büyük bir güç kazansa da, zafiyetleri programın tamamlanma başarısı yerine *gelişim süreci* ve *fiziksel dağıtım ortamına* sızmaktadır. Bu, güvenlik odaklı değerlendirmelerin (CaP-Safe, Tool Manifests) yaşam döngüsü boyunca sürdürülmesi zorunluluğunu ortaya koyar.
+2. **Altyapı ve Protokol Temelli İstismar (Infrastructure & Protocol Exploitation):** Saldırganlar, kodun kendisinden çok, altyapının temel kurallarını ve mimarisini hedef almaktadır. Bu, Solana'daki *Validator Yetkisi* üzerinden Sandwich Attack'ler, IoT ağlarındaki *RPL Protokolü* manipülasyonları veya Kurumsal BT sistemlerindeki (AMIS) *veri modelleme* eksiklikleri üzerinden gerçekleşmektedir.
+3. **Ölçüm Paradigmasının Çöküşü (Collapse of Measurement Paradigms):** Geleneksel güvenlik testleri, sistemlerin gerçeği yansıtmadığı tespit edilmiştir. Statik benchmark'lar (PHI ajanları), "Per-Attack Blocking" (Araç Manifestleri) veya genel DP seviyeleri (STRATA) gibi mevcut metrikler, adaptif ve çoklu tehdit senaryolarını yakalayamamaktadır. Yeni nesil güvenlik, *dinamik* ve *kompozisyonel* riskleri ölçmeyi gerektirmektedir.
 
-***
+---
 
-## 🤝 2. Makaleler Arası Bağlantılar
+## 2. Makaleler Arası Bağlantılar (Synergy and Shared Threats)
 
-Makaleler, tekil bir tehdidi değil, **"Ajan Odaklı Güvenlik"** adı altında birbiriyle entegre olan güvenlik sorunlarını ortaya koymaktadır.
+Bu makaleler, tek bir tehdit türüne değil, modern teknolojilerin *Risk Zinciri* üzerindeki genel zafiyetlere odaklanarak birbirini tamamlamaktadır:
 
-### Ortak Tehdit: Ajanik Sistemlerde Güven Kaybı (Confidence Collapse)
-[2] (Robot Programları), [3] (Tool Manifests) ve [9] (Charset Smuggling) birbiriyle doğrudan bağlantılıdır. Bu çalışmalar, yapay zekanın bir görev döngüsü içinde çalıştığı her adımın bir güvenlik zafiyeti olabileceğini göstermektedir.
-*   **Bağlantı:** [3], ajanların dış araçları kullanırken manifestolarının neden yetersiz kaldığını gösteren bir **ölçüm metodolojisi** sunarken; [2], ajanın *geliştirme* aşamasında bile kalıcı fiziksel risk yaratan kusurlar üretebilmesini kanıtlayarak, ajanik sürecin tüm yaşam döngüsünü (Geliştirme $\rightarrow$ Dağıtım) ele alır. [9] ise bu ajanın *giriş* katmanındaki zafiyetleri (encoding/scanner evasion) işaret ederek, ajanın beslendiği verinin ilk anından itibaren sahte olabileceğini gösterir.
+### A. Yapay Zeka Ajanları ve Pipeline Güvenliği Odağı (The AI Agent Pipeline Risk Cluster)
+Makale [2] (CaP-Safe), [3] (Tool Manifests) ve [9] (PoisonedChar) bu kümenin temelini oluşturur. Hepsi, bir yapay zeka sisteminin çıktı üretme sürecini değil, çıktının *oluşturulduğu*, *işlendiği* ve *çevreye uygulandığı* aşamaları hedef almaktadır.
+*   **Bağlantı:** Eğer [3] gösteriyorsa ki bir ajanın kullandığı araç katalogları zafiyetli yazarlardan dolayı güvenilmezse, bu zafiyet [9]'daki gibi charset boşlukları aracılığıyla *sisteme sızabilir* ve [2]'deki gibi bir ajanın ürettiği kodun *fiziksel güvenliğini* tehlikeye atabilir.
+*   **Derinleşme:** [4] (PHI Medical Agents), bu riski kritik sağlık alanına taşıyarak, sadece teknik bir sızmayı değil, aynı zamanda *yasal uyumluluk* ve *klinik risk* boyutunu ekler.
 
-### Güvenlik Paradigmaları ve Metrik Eleştirisi
-[3] ve [4] iki farklı alandan gelmesine rağmen (Ajan Güvenliği vs. Sağlık AI'ı), **mevcut güvenlik testlerinin yapısal yetersizliğine** dair ortak bir kritik argüman paylaşır. Her iki çalışma da, bir saldırıyı engelleme oranını (per-attack blocking) tek başına ölçmenin yanıltıcı olduğunu; yerine, **üstel riskler, en zayıf halka analizi** veya **dinamik, adaptif saldırı senaryoları** gibi daha bütünsel metriklerin gerektiğini vurgular. Bu, sadece teknolojiyi değil, güvenlik *felsefesini* değiştirmeyi gerektirir.
+### B. Mimari ve Protokolsel Güvenlik Odağı (The Architectural Integrity Cluster)
+Makale [1] (Sandwich Attacks), [8] (IoT Network) ve [5] (AMISecOnto) bu alandadır.
+*   **Bağlantı:** [1], bir blockchain'in temel çalışma yapısındaki (Validator yetkisi) tek tip, merkezileşmiş bir riskin nasıl istismar edildiğini gösterir. [8] bu prensibi, dağıtık ve kaynak kısıtlı IoT protokollerine (RPL) uyarlar; saldırı vektörü, protokolün *yapısal* bütünlüğüne (multilayer graph) odaklanır. [5] ise bu mimari riskleri, kurumsal bir BT sistemi içinde, *yasal bir gereklilik* (NIS2) çerçevesinde nasıl semantik bir bilgi grafiği ile yönetileceğini gösterir.
 
-### Kritik Altyapı ve Operasyonel Riskler
-[1] (Solana Sandwich Attacks) ve [8] (IoT RPL Attacks) operasyonel kritik sistemlerdeki saldırı maliyetini vurgular.
-*   **Bağlantı:** [1], yüksek hızlı finansal piyasaların içsel dinamiklerini (Validator yetkisi) kullanarak sistematik bir kazanç elde etme mekanizmasını tanımlar. [8] ise düşük güç tüketen kritik bir ağ altyapısında (IoT) ağ topolojisini ve iletişimi manipüle ederek sistemi çökertme veya kaynak tüketme saldırılarını inceler. Her ikisi de, **kritik bir sistemin en temel katmanındaki manipülasyonun (DeFi Mempool $\rightarrow$ IoT Routing)** doğrudan ve maddi sonuçlar doğurduğunu göstermektedir.
+### C. Ölçüm Metriklerinin Sınırlılıkları Meta-Tezi (The Limits of Measurement Meta-Thesis)
+[3], [4] ve [6] birbiriyle uyumlu bir eleştirel çerçeve sunar.
+*   **Bağlantı:** [3], "Per-attack blocking" gibi basit metriklerin riskin *kompozisyonel* doğasını kaçırdığını söyler. [4] bunu genişleterek, statik skorların *adaptif* saldırıları kaçırdığını iddia eder. [6] ise bu mantığı gizlilik alanına taşır; genel bir DP seviyesi raporlamak yerine, her *küçük alt popülasyon* (long-tail) için ayrı bir koruma sertifikası gerekliliğini vurgular. Bu üç makale, **"Ne ölçüyorsanız, onu koruyabilirsiniz; ama bugünkü metrikler bize gerçeği göstermiyor"** tezini desteklemektedir.
 
-### Genişleyici Perspektifler
-[10] (ASI) ve [5] (AMISecOnto), siber güvenlik ve AI'nın en iddialı vizyonlarını temsil eder. ASI, AI'yı genel bilimsel keşif düzeyine taşımayı hedeflerken, AMISecOnto, AI sistemlerini ve kurumları yönetmek için gerekli olan **entegre bilgi ve risk mimarisine** (Ontology) odaklanarak bu vizyona operasyonel bir zemin hazırlar.
+---
 
-***
+## 3. Seçilen 10 Makalenin Kısa Değerlendirmesi
 
-## 📜 3. Seçilen 10 Makalenin Kısa Değerlendirmesi
+**[1] Into a Darker Forest: Unveiling and Quantifying Sandwich Attacks on Solana**
+*   **Öz:** Solana ekosistemindeki Maximal Extractable Value (MEV) faaliyetlerinin en zararlı biçimi olan "sandwich saldırılarını" sistematik olarak inceleyen ilk çalışma. Validator'ların mutlak işlem sırası kontrolünü kullanarak bu saldırıların gerçekleştiğini nicel olarak kanıtlamıştır.
+*   **OSINT Çıkarımı:** Bu, merkeziyetsiz finans (DeFi) alanındaki risk profilinin yalnızca akıllı sözleşme zafiyetleri değil, aynı zamanda *altyapı kontrolü* (validator/leader) ile doğrudan ilgili olduğunu göstermesi açısından hayati bir OSINT göstergesidir.
 
-| Makale | Teknik Öz ve Siber Güvenlik Çıkarımı (OSINT) |
-| :--- | :--- |
-| **[1] Sandwich Attacks on Solana** | Solana gibi yüksek verimli, mempool'suz zincirlerde, MEV saldırılarının yeni bir yüzü ortaya çıkmıştır. Validatorların işlemleri sıralama yetkisi, saldırganlara büyük bir avantaj sağlamaktadır. **OSINT Çıkarımı:** DeFi platformlarında yüksek hacimli işlem akışları izlenmeli; anormal "paketleme" desenleri (clustering) ve validator'lara ait API çağrılarında şüpheli manipülasyonlar aranmalıdır. |
-| **[2] CaP-Safe (Robot Programs)** | Kod üreten yapay zeka ajanlarının, fiziksel dünyada çalışan robotlara kalıcı ve tehlike yaratıcı kusurlar taşıyabileceği gösterilmiştir. Bu kusurlar, yazılım ortamında başarılı görünse bile fiziksel güvenlik ihlali yaratır. **OSINT Çıkarımı:** Otonom sistemlerin güvenilirliği sadece görev tamamlamasıyla değil, tüm *geliştirme-dağıtım* yaşam döngüsünde titizlikle izlenmelidir. Yazılım kusurları, fiziksel dünyada bir "tersine mühendislik" tehdidi oluşturabilir. |
-| **[3] Per-Attack Blocking (Tool Manifests)** | Ajanların araçları kullanırken kullanılan manifestoların güvenlik değerlendirmesi, yüzeysel ve yanlış bir metrik olan "per-attack blocking" üzerine kuruludur. Bir katalogdaki tüm politikalar yerine, **en zayıf halkayı** bulmak esastır. **OSINT Çıkarımı:** Bir sistemin zafiyet haritasını oluştururken, %100 koruma iddialarına güvenilmemeli; alternatif, bağımsız hata oranlarını hesaplayan bir "en zayıf halka" analizi yapılmalıdır. |
-| **[4] PHI-Handling Medical Agents** | Sağlık verisi (PHI) işleyen tıbbi AI sistemleri için statik güvenlik testleri yetersizdir. Sistemler, adaptif ve hedef odaklı saldırılara maruz kalmakta, bu saldırılar sistemin davranışına göre evrilmektedir. **OSINT Çıkarımı:** PHI içeren herhangi bir sistem, sürekli bir **dinamik tehdit avcılığı** (adversarial red-teaming) altında tutulmalı; güvenlik durumu, sürekli yenilenen bir süreç olarak ele alınmalıdır. |
-| **[5] AMISecOnto** | Akademik bilgi sistemleri gibi kurumsal varlıklar, NIS2 gibi regülasyonlar altında ciddi risk altındadır. Bu makale, güvenlik verilerinin (log, zafiyet, risk) anlamlı ve birleştirilebilir hale gelmesi için bir **ontoloji (semantik şema)** sunar. **OSINT Çıkarımı:** Kurumsal güvenlik olgunluğu, sadece vaka sayısıyla değil, tüm bilgi kaynaklarının tek, anlamlı bir bilgi grafiğinde (Knowledge Graph) toplanıp yorumlanmasıyla ölçülmelidir. |
-| **[6] STRATA (Differential Privacy)** | Geleneksel Diferansiyel Gizlilik (DP) yöntemleri, tüm veri kümesi için tek bir gizlilik düzeyi raporlarken, hassas ve azınlık (long-tail) gruplarındaki gerçek gizliliği garanti etmez. STRATA, alt gruplar için ayrı ayrı gizlilik sınırları sertifikası verir. **OSINT Çıkarımı:** Gizlilik politikaları tasarlanırken, sadece genel başarı oranlarına değil, **en hassas ve azınlıkta kalan kitlelere** karşı sertifikalandırma yapılması gerekir. |
-| **[7] RFspkSSM (Radar)** | Radar sinyal işleme ve nesne tanıma için tasarlanan Spiking State Space Modelleri, hem yüksek doğruluk hem de çok düşük hesaplama maliyeti sunar. Bu, görev bilgisayarlarına entegre edilebilecek yüksek verimli yapay zeka çözümleri sağlar. **OSINT Çıkarımı:** Edge Computing ve gerçek zamanlı algılama (örneğin, gözetim sistemlerinde gizli hareket/jest tespiti) gibi alanlarda, enerji ve hesaplama verimliliğini artırmak için yeni nesil nöral mimariler kritik öneme sahiptir. |
-| **[8] Multilayer Graph Learning (IoT)** | Düşük güç tüketen IoT ağlarında (RPL protokolü), çoklu saldırı tiplerini (flood, topology manipulation) tespit etmek için geleneksel özellik vektörleri yetersiz kalır. Çok katmanlı grafik öğrenme, ağın yapısını koruyarak saldırı tespiti sağlar. **OSINT Çıkarımı:** Kaynak kısıtlı cihazlar (IoT), basit paket imzalarından ziyade, **ağ yapısındaki anormallikler ve ilişkisel (multilayer) değişimler** üzerinden izlenmeli; ağ mimarisi bir güvenlik kanıtı olarak kullanılmalıdır. |
-| **[9] Charset-Induced Smuggling (LLM)** | Güvenlik tarayıcıları ile LLM tüketicileri arasındaki karakter setleri (charset) çevirme boşlukları, zararlı girdilerin tespitten kaçırılmasına ("smuggling") olanak tanır. Bu, "Taradığın şey, tükettiğin şeydir" ilkesini ihlal eder. **OSINT Çıkarımı:** Input Validation (Girdi Doğrulama) süreçleri, sadece içerik bazlı değil, aynı zamanda **encoding/charset katmanı bazında da derinlemesine** incelenmelidir. Gelişmiş saldırganlar, düz metin filtrelerini atlatmak için kodlama varyasyonlarını kullanacaktır. |
-| **[10] Autonomous Scientific Intelligence (ASI)** | Yapay Zekanın bilimsel bilgi birikimini artırmak için sadece görevleri yerine getiren bir araç olmaktan çıkıp, hipotez üreten ve keşfeden otonom bir zeka (ASI) haline gelmesi hedeflenmektedir. **OSINT Çıkarımı:** Bu çalışma, AI'nın gelecekteki tehlikesini (sistem kontrolden çıkması) değil, gücünü göstermektedir. Otonom ve süper-zekanın keşfedebileceği alanlar, insan müdahalesinin imkansız olduğu, kritik siber güvenlik veya biyomedikal keşif süreçlerini tetikleyebilir. |
+**[2] CaP-Safe: Benchmarking Adversarial Robustness of Agent-Generated Robot Programs**
+*   **Öz:** Kod üreten ajanlar tarafından geliştirilen otonom robot programlarının, geliştirme ve dağıtım aşamalarında adversarial saldırılara karşı gösterdiği fiziksel güvenliği (safety) değerlendiren bir benchmark sunar. Görev başarı ortalama bir güvenlik garantisi değildir.
+*   **OSINT Çıkarımı:** Ajan tabanlı fiziksel sistemlerde (örneğin otonom araçlar, endüstriyel robotlar) risk analizi yapılırken, sadece yazılım testi değil, tüm *otonom yaşam döngüsü* (life-cycle) izlenmelidir.
+
+**[3] Per-Attack Blocking Hides Catalog Vulnerability: A Weakest-Link Analysis of Tool Manifests**
+*   **Öz:** Araç kullanan yapay zeka ajanlarının güvenlik mekanizmalarındaki (manifestler) "per-attack blocking" metriğinin yanlış olduğunu kanıtlar. Gerçek zafiyet, en zayıf politikaya sahip kaynağın (weakest link) ürettiği birleşme riski (composition risk) ile ölçülmelidir.
+*   **OSINT Çıkarımı:** LLM ekosistemlerinde (LlamaIndex, Agent Frameworks), güvenlik kontrollerinin etkinliğini ölçmek için basit başarı oranları yerine, *en az güvenli bileşenin* etkisi hesaplanmalıdır.
+
+**[4] Static Benchmarks Are Not Enough: The Need for Dynamic, Adversarial Evaluation of PHI-Handling Medical Agents**
+*   **Öz:** Tıbbi süreçlerde Hassas Sağlık Bilgisi (PHI) işleyen yapay zeka ajanları için geleneksel, statik güvenlik testlerinin yetersiz olduğunu savunur. Bu ajanlar, adaptif saldırganlara karşı *dinamik ve güncel* olarak test edilmelidir.
+*   **OSINT Çıkarımı:** Yüksek riskli altyapılarda (sağlık, finans), uyumluluk (HIPAA, GDPR) yalnızca bir sertifika değil, sürekli ve adaptif bir denetim sürecini gerektirir.
+
+**[5] AMISecOnto: An Ontology-Driven Framework for NIS2-Aligned Cybersecurity Analysis in Academic Management Information Systems**
+*   **Öz:** Akademik bilgi sistemlerindeki (AMIS) kritik veri ve risk yönetimini, NIS2 Direktifi uyumlu bir şekilde sağlamak için bir bilgi grafiği (ontology) sunar. Bu, log, varlık ve zafiyet verilerini semantik olarak yapılandırmaktadır.
+*   **OSINT Çıkarımı:** Büyük kurumsal yapılarda (üniversiteler, hastaneler) güvenlik yönetimi, ham veriyi toplamak yerine, veriler arasındaki *semantik ilişkileri* kurarak (ontology) olay farkındalığını (situational awareness) artırmayı gerektirir.
+
+**[6] STRATA: Certified Per-Subpopulation Privacy Bounds for Long-Tail Vision under Differential Privacy**
+*   **Öz:** Diferansiyel Gizliliği (DP) kullanan görsel modellerin, sadece genel veri setine değil, özellikle nadir sınıflara (long-tail) yayılan gizlilik korumasını sertifikalandıran bir denetim mekanizması (STRATA) sunar.
+*   **OSINT Çıkarımı:** Gizlilik odaklı AI sistemlerinde, genel ortalama gizlilik seviyesine güvenmek yanıltıcıdır. En çok korunmaya ihtiyaç duyan nadir grupların (outlier/minority classes) koruma seviyeleri ayrı ayrı denetlenmelidir.
+
+**[7] RFspkSSM: Spiking State Space Models for Efficient Radar Target Recognition**
+*   **Öz:** Radar sinyal işlemesi için enerji verimli ve seyrek olay tabanlı hesaplama sunan yeni nesil "Spiking State Space Models" (RFspkSSM) önerir. Bu model, yüksek doğrulukla (96.8%) düşük parametre sayısını birleştirir.
+*   **OSINT Çıkarımı:** Bu çalışma doğrudan bir siber güvenlik konusu olmasa da, kaynak kısıtlı (low-power) gömülü sistemlerde (IoT, askeri/savunma) AI güvenliği için yeni nesil, yüksek verimli hesaplama mimarilerinin önemi olduğunu göstermektedir.
+
+**[8] Overhead-Aware Multilayer Graph Learning for Network-Managed Multi-Attack Detection in RPL-Based Low-Power IoT Networks**
+*   **Öz:** Kaynak kısıtlı IoT ağ protokolü (RPL) üzerindeki birden fazla saldırı türünü (flooding, manipülasyon) tespit etmek için çok katmanlı grafik öğrenme (Multilayer GCN) framework'ü sunar. Ağ yapısını (topology) korumak kritik öneme sahiptir.
+*   **OSINT Çıkarımı:** IoT güvenliğinde, sadece bireysel düğümlere (nodes) bakmak yetersizdir; ağın *yapısal ilişkilerini* (routing, link-quality) temsil eden grafiksel yaklaşımlar, karmaşık saldırı paternlerini tespit etmek için zorunludur.
+
+**[9] What You Scan Is Not What You Consume: Charset-Induced Smuggling in LLM Application Pipelines**
+*   **Öz:** Güvenlik tarayıcıları ile LLM uygulama akışları arasındaki *charset (karakter seti) işleme boşluklarını* kullanarak güvenlik atlatma (scanner evasion) mekanizması ("PoisonedChar") geliştirir. Sızma, veri akışının farklı aşamaları arasındaki eşitsiz uygulamadan kaynaklanmaktadır.
+*   **OSINT Çıkarımı:** Uygulama güvenliği, bir bileşenin (scanners) güvenirliğine değil, farklı bileşenler arasındaki *veri formatı ve karakter kodlaması tutarlılığına* bağlıdır. Bu, AI ve veri işlem hattı güvenlik risklerinin en ince ve kritik noktasıdır.
+
+**[10] Towards Autonomous Scientific Intelligence**
+*   **Öz:** Yapay Zeka için bir araştırma paradigması olan Otonom Bilimsel Zeka (ASI) kavramını tanıtır. Amacı, AI'ı önceden tanımlanmış görevlerden çıkararak, hipotez ve soru alanlarını özerk olarak keşfeden, insan uzmanlığına yaklaşan bir yetenek seviyesine taşımaktır.
+*   **OSINT Çıkarımı:** Bu, güncel güvenlik tehditlerinin aksine bir geleceğe odaklanan vizyoner bir çalışmadır. ASI, keşif yeteneği sayesinde, gelecekteki siber saldırı vektörlerinin *bizzat kendisini* yaratma potansiyeline sahip olabilir, bu da gelecekteki güvenlik savunma paradigmalarının tamamen değişeceği anlamına gelir.
